@@ -66,6 +66,20 @@
     "tags": ["ble", "bthome", "mqtt", "battery", "monitoring", "xiaomi"]
   },
   {
+    "fname": "ble/bthome-switch-link-receiver.shelly.js",
+    "title": "BTHome switch link - receiver",
+    "description": "Listens for the encrypted BTHome advertisement sent by bthome-switch-link-sender.shelly.js and makes this device's switch or light follow the sender over Bluetooth, with no Wi-Fi between them. Requires firmware 2.0.0 or newer.",
+    "doc": "ble/README.md",
+    "tags": ["ble", "bthome", "switch", "automation", "encryption"]
+  },
+  {
+    "fname": "ble/bthome-switch-link-sender.shelly.js",
+    "title": "BTHome switch link - sender",
+    "description": "Broadcasts this device's switch or light state as an encrypted BTHome advertisement so another Shelly can follow it over Bluetooth, with no Wi-Fi between them. Pair with bthome-switch-link-receiver.shelly.js. Requires firmware 2.0.0 or newer.",
+    "doc": "ble/README.md",
+    "tags": ["ble", "bthome", "switch", "automation", "encryption"]
+  },
+  {
     "fname": "ble/ble-ruuvi.shelly.js",
     "title": "BLE in Scripting - Ruuvi example",
     "description": "Example how to use a 3rd party BLE sensor, read data and turn on switch based on the data. (Requires firmware version\n0.12.0-beta1 or newer)",

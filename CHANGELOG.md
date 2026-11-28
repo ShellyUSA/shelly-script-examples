@@ -3,6 +3,7 @@
 All notable changes to this project will be documented in this file.
 
 ## 2026-11
+- Add a BTHome switch link pair for firmware 2.0+ (`ble/bthome-switch-link-sender.shelly.js`, `ble/bthome-switch-link-receiver.shelly.js`): one Shelly broadcasts its switch or light state as an encrypted BTHome advertisement built with `BTHome.DataBuilder` and `BLE.advertiseOnce`, and a second Shelly follows it using `BTHome.parseData`, with no Wi-Fi between them. Hardware-tested 2026-11-28 on firmware 2.2.0 (Shelly 1PM Gen4 to Dimmer 0/1-10V PM Gen3, encrypted)
 - Fix the WS90 weather-station Node-RED flow publishing nothing at all: `BLE.CloudRelay.ListInfos` returns `devices` as an array of single-key objects rather than a MAC-keyed map, so the flow's `Object.keys()` lookup compared array indices against the configured MAC and never matched; also replace the BTHome decoder's `* 0.1` / `* 0.01` / `* 0.001` scaling with division, which was pushing binary floating-point artifacts such as `7.1000000000000005` °C and `114.80000000000001` mm onto the Victron dbus. Verified end to end on Venus OS Large with `node-red-contrib-victron` 1.7.29, a Shelly Plug S Gen3 BLE gateway and a live Ecowitt WS90
 - Fix Victron BLE Bridge restarts on firmware that stores null Virtual Component metadata, and prevent incompatible same-name components from consuming duplicate VC slots
 

@@ -25,6 +25,8 @@ Use these examples to connect Shelly devices to nearby BLE/BLU sensors and butto
 - `ble-shelly-motion.shelly.js`
 - `ble-shelly-scanner.shelly.js`
 - `ble-open-windows_vc.shelly.js`
+- `bthome-switch-link-sender.shelly.js`
+- `bthome-switch-link-receiver.shelly.js`
 - `hue-lights-control.shelly.js`
 - `universal-blu-to-mqtt.shelly.js`
 
@@ -112,3 +114,34 @@ event:
 This keeps site-specific URLs and MAC addresses local to each device's own
 configuration (Webhooks and the script's `BUTTONS` list), while the version in
 this repository stays a clean, shareable template.
+
+## BTHome Switch Link
+
+`bthome-switch-link-sender.shelly.js` and `bthome-switch-link-receiver.shelly.js`
+make one Shelly follow another over Bluetooth, with no Wi-Fi, cloud or hub
+between them. The sender broadcasts its switch or light state as an encrypted
+BTHome v2 advertisement; the receiver scans for it and sets its own output to
+match. Both need firmware 2.0.0 or newer on a mains-powered Gen3 or Gen4
+device (not in Zigbee mode).
+
+### Setup
+
+1. Pick a private 32-character hex key and set `CONFIG.key` to it in both
+   scripts. The key in the files is a placeholder.
+2. Start the sender. It prints its Bluetooth address, which is not the same
+   as its Wi-Fi MAC.
+3. Put that address in `CONFIG.senderAddr` in the receiver. Set
+   `CONFIG.component` to `'light'` if the receiver is a dimmer.
+4. Start the receiver and enable both scripts to run on startup.
+
+### Behavior
+
+- The sender broadcasts on every output change and repeats the current state
+  every 10 seconds, so a missed packet corrects itself.
+- The receiver acts only when the sender's state changes, so it can still be
+  switched locally in between.
+- Tested on firmware 2.2.0 with a Shelly 1PM Gen4 sending to a Shelly Dimmer
+  0/1-10V PM Gen3: 8 of 8 changes followed, 7 within 0.3 to 1.4 seconds and one
+  after 7.6 seconds, at -71 to -82 dBm.
+- Not tested: unencrypted mode, behavior after a reboot, several senders at
+  once.
